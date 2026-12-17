@@ -3,7 +3,6 @@
 @layer base {
   :root {
     --color-brand: #3b82f6;
-    --color-brand-accent: #6366f1;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --target-size: 24px;
   }
@@ -19,8 +18,8 @@
     margin: 0;
     padding: 0;
     font-family: var(--font-sans);
-    background-color: #070a13;
-    color: #f1f5f9;
+    background-color: #09090b;
+    color: #f4f4f5;
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
@@ -32,7 +31,6 @@
     text-wrap: balance;
   }
 
-  /* Touch-friendly target minimums on coarse pointer devices */
   @media (pointer: coarse) {
     .touch-target {
       min-block-size: var(--target-size);
@@ -40,7 +38,6 @@
     }
   }
 
-  /* Native modal dialog scroll containment */
   dialog:modal {
     overscroll-behavior: contain;
   }
@@ -48,28 +45,26 @@
   dialog::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
-    background: rgba(2, 6, 23, 0.72);
-    backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
   }
 
-  /* Custom subtle scrollbars */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0b1020;
+    background: #09090b;
   }
   ::-webkit-scrollbar-thumb {
-    background: #334155;
-    border-radius: 9999px;
+    background: #27272a;
+    border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #475569;
+    background: #3f3f46;
   }
 }
 
-/* Native <dialog> scroll-snap slide-over drawer */
 .LabelyDrawer {
   --drawer-width: min(22rem, 86dvw, 100dvw - 24px);
   --drawer-backdrop: 0;
@@ -157,7 +152,6 @@
   }
 }
 
-/* Safe area padding helpers */
 .pb-safe {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
 }
@@ -165,7 +159,6 @@
   padding-top: max(0px, env(safe-area-inset-top, 0px));
 }
 
-/* Container-query responsive table */
 .LabelyTable-wrap {
   container-type: inline-size;
   overflow: auto;
@@ -191,7 +184,7 @@
 .LabelyTable tbody th {
   position: sticky;
   inset-inline-start: 0;
-  background: #0b101d;
+  background: #0e0e11;
 }
 
 @container (width < 640px) {
@@ -210,9 +203,9 @@
 
   .LabelyTable tr {
     margin-block-end: 0.75rem;
-    border: 1px solid #1e293b;
-    border-radius: 0.75rem;
-    background: #0b101d;
+    border: 1px solid #27272a;
+    border-radius: 0.5rem;
+    background: #0e0e11;
     overflow: hidden;
   }
 
@@ -220,13 +213,13 @@
     position: sticky;
     inset-block-start: 0;
     z-index: 2;
-    background: #0f172a;
-    border-bottom: 1px solid #1e293b;
+    background: #141418;
+    border-bottom: 1px solid #27272a;
   }
 
   .LabelyTable td::before {
     font-weight: 600;
-    color: #94a3b8;
+    color: #a1a1aa;
     margin-inline-end: 0.5rem;
   }
 

@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { X, Upload, FolderOpen, Sparkles } from 'lucide-react';
+import { X, Upload, FolderOpen } from 'lucide-react';
 import { Annotation, Category, ImageItem } from '../types/annotation';
 import {
   parseYoloTxt,
@@ -282,9 +282,8 @@ export const ImportModal: React.FC<ImportModalProps> = ({
               onImportComplete(SAMPLE_IMAGES, DEFAULT_CATEGORIES, 'replace');
               onClose();
             }}
-            className="flex items-center justify-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-lg text-xs font-medium shadow shrink-0"
+            className="flex items-center justify-center gap-1.5 px-3.5 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 rounded-md text-xs font-medium shrink-0"
           >
-            <Sparkles className="w-3.5 h-3.5" />
             Load Samples
           </button>
         </div>

@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import {
   Search,
   Upload,
-  Sparkles,
+  ScanSearch,
   Download,
   CheckCircle2,
   Circle,
@@ -103,7 +103,7 @@ export const DatasetWorkspace: React.FC<DatasetWorkspaceProps> = ({
 
   return (
     <div
-      className="flex-1 overflow-y-auto bg-[#070a13] text-slate-100 p-3 sm:p-6 pb-safe"
+      className="flex-1 overflow-y-auto bg-[#09090b] text-zinc-100 p-3 sm:p-6 pb-safe"
       onDragOver={(e) => {
         e.preventDefault();
         setIsDragOver(true);
@@ -117,21 +117,21 @@ export const DatasetWorkspace: React.FC<DatasetWorkspaceProps> = ({
     >
       <div className="max-w-7xl mx-auto space-y-5">
         {/* Top Project Banner + Action Strip */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#0d121f] border border-slate-800/80 rounded-2xl p-4 sm:p-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#0e0e11] border border-zinc-800 rounded-xl p-4 sm:p-5">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[11px] font-mono">
-                LOCAL PROJECT WORKSPACE
+              <span className="px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-800 text-[11px] font-mono">
+                LOCAL PROJECT
               </span>
-              <span className="text-xs text-slate-400 font-mono">
+              <span className="text-xs text-zinc-500 font-mono">
                 {categories.length} classes
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-              Dataset Hub & Triage
+              Dataset Hub
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-              Organize train/val/test splits, run batch CV detection, review annotations, or tap any image to label.
+            <p className="text-xs sm:text-sm text-zinc-400 mt-0.5">
+              Partition train/val/test splits, run batch CV detection, review labels, or open an image in the studio.
             </p>
           </div>
 
@@ -150,71 +150,71 @@ export const DatasetWorkspace: React.FC<DatasetWorkspaceProps> = ({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-lg shadow-blue-600/20"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-md bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium"
             >
-              <Upload className="w-4 h-4" />
+              <Upload className="w-3.5 h-3.5" />
               Add Images
             </button>
             <button
               type="button"
               onClick={onAutoSplitDataset}
               title="Randomly partition dataset 70% Train / 20% Val / 10% Test"
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-medium border border-zinc-800"
             >
-              <Shuffle className="w-3.5 h-3.5 text-emerald-400" />
+              <Shuffle className="w-3.5 h-3.5 text-zinc-400" />
               Auto-Split 70/20/10
             </button>
             <button
               type="button"
               onClick={onOpenAutoAnnotate}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 text-purple-200 text-xs font-medium border border-purple-500/40"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-medium border border-zinc-800"
             >
-              <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-              Batch AI
+              <ScanSearch className="w-3.5 h-3.5 text-blue-400" />
+              Batch Detect
             </button>
             <button
               type="button"
               onClick={onOpenExport}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-medium border border-zinc-800"
             >
-              <Download className="w-3.5 h-3.5 text-blue-400" />
+              <Download className="w-3.5 h-3.5 text-zinc-400" />
               Export
             </button>
           </div>
         </div>
 
         {/* KPI Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
-          <div className="p-3.5 rounded-xl bg-[#0d121f] border border-slate-800">
-            <span className="text-[11px] text-slate-400 block">Total Images</span>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <div className="p-3 rounded-lg bg-[#0e0e11] border border-zinc-800">
+            <span className="text-[11px] text-zinc-500 block">Total Images</span>
             <span className="text-xl font-bold font-mono text-white">{images.length}</span>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#0d121f] border border-slate-800">
-            <span className="text-[11px] text-slate-400 block">Total Labels</span>
+          <div className="p-3 rounded-lg bg-[#0e0e11] border border-zinc-800">
+            <span className="text-[11px] text-zinc-500 block">Total Labels</span>
             <span className="text-xl font-bold font-mono text-blue-400">{stats.totalBoxes}</span>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#0d121f] border border-slate-800">
-            <span className="text-[11px] text-slate-400 block">Annotated</span>
+          <div className="p-3 rounded-lg bg-[#0e0e11] border border-zinc-800">
+            <span className="text-[11px] text-zinc-500 block">Annotated</span>
             <span className="text-xl font-bold font-mono text-emerald-400">{stats.labeled}</span>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#0d121f] border border-slate-800">
-            <span className="text-[11px] text-slate-400 block">Reviewed</span>
+          <div className="p-3 rounded-lg bg-[#0e0e11] border border-zinc-800">
+            <span className="text-[11px] text-zinc-500 block">Reviewed</span>
             <span className="text-xl font-bold font-mono text-cyan-400">{stats.reviewed}</span>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#0d121f] border border-slate-800">
-            <span className="text-[11px] text-slate-400 block">Unlabeled</span>
+          <div className="p-3 rounded-lg bg-[#0e0e11] border border-zinc-800">
+            <span className="text-[11px] text-zinc-500 block">Unlabeled</span>
             <span className="text-xl font-bold font-mono text-amber-400">{stats.unlabeled}</span>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#0d121f] border border-slate-800">
-            <span className="text-[11px] text-slate-400 block">Splits (T/V/T)</span>
-            <span className="text-sm font-bold font-mono text-slate-200 mt-1 block">
+          <div className="p-3 rounded-lg bg-[#0e0e11] border border-zinc-800">
+            <span className="text-[11px] text-zinc-500 block">Splits (T/V/T)</span>
+            <span className="text-sm font-bold font-mono text-zinc-200 mt-1 block">
               {stats.train} / {stats.val} / {stats.test}
             </span>
           </div>
         </div>
 
         {/* Filter & Batch Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-[#0d121f] border border-slate-800 rounded-2xl p-3">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-[#0e0e11] border border-zinc-800 rounded-xl p-3">
           <div className="flex flex-wrap items-center gap-2 flex-1">
             <div className="relative flex-1 min-w-[180px] max-w-xs">
               <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -338,8 +338,8 @@ export const DatasetWorkspace: React.FC<DatasetWorkspaceProps> = ({
               <div
                 key={img.id}
                 onClick={() => onOpenImageInStudio(img.id)}
-                className={`group rounded-2xl bg-[#0d121f] border overflow-hidden cursor-pointer transition-all hover:border-blue-500/60 hover:-translate-y-0.5 ${
-                  isChecked ? 'border-blue-500 ring-2 ring-blue-500/30' : 'border-slate-800'
+                className={`group rounded-lg bg-[#0e0e11] border overflow-hidden cursor-pointer transition-colors hover:border-zinc-600 ${
+                  isChecked ? 'border-blue-500 ring-1 ring-blue-500' : 'border-zinc-800'
                 }`}
               >
                 <div className="relative aspect-[16/10] bg-slate-950 overflow-hidden">

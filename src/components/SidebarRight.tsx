@@ -11,7 +11,7 @@ import {
   Dot,
   GitCommit,
   Layers,
-  Sparkles,
+  ScanSearch,
   Pencil,
   Check,
   X,
@@ -146,7 +146,7 @@ export const SidebarRight: React.FC<SidebarRightProps> = (props) => {
   return (
     <>
       {/* Desktop Docked Inspector */}
-      <aside className="hidden lg:flex w-80 flex-col bg-[#0b101d] border-l border-slate-800/80 z-20 select-none overflow-hidden h-full shrink-0">
+      <aside className="hidden lg:flex w-76 flex-col bg-[#0e0e11] border-l border-zinc-800 z-20 select-none overflow-hidden h-full shrink-0">
         <InspectorContent {...props} />
       </aside>
 
@@ -170,18 +170,18 @@ export const SidebarRight: React.FC<SidebarRightProps> = (props) => {
         <div ref={scrollerRef} className="LabelyDrawer-scroller">
           <div
             ref={sheetRef}
-            className="LabelyDrawer-sheet bg-[#0b101d] border-r border-slate-800 text-slate-100"
+            className="LabelyDrawer-sheet bg-[#0e0e11] border-r border-zinc-800 text-zinc-100"
           >
-            <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-slate-800 bg-slate-900/60">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-200">
-                Studio Inspector
+            <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-zinc-800 bg-zinc-900/60">
+              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-200">
+                Inspector
               </span>
               <button
                 type="button"
                 onClick={requestCloseDrawer}
                 aria-label="Close inspector"
                 autoFocus
-                className="touch-target flex items-center justify-center p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white"
+                className="touch-target flex items-center justify-center p-1.5 rounded-md bg-zinc-800 text-zinc-300 hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -289,14 +289,14 @@ const InspectorContent: React.FC<SidebarRightProps> = ({
   return (
     <div className="flex flex-col h-full overflow-hidden">
       {/* Top 3-Tab Bar */}
-      <div className="grid grid-cols-3 gap-1 p-2 border-b border-slate-800/80 bg-slate-900/40 shrink-0">
+      <div className="grid grid-cols-3 gap-1 p-2 border-b border-zinc-800 bg-zinc-950/60 shrink-0">
         <button
           type="button"
           onClick={() => setActiveTab('classes')}
-          className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
             activeTab === 'classes'
-              ? 'bg-blue-600/20 text-blue-300 border border-blue-500/40'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'bg-zinc-800 text-white'
+              : 'text-zinc-400 hover:text-zinc-200'
           }`}
         >
           <Tag className="w-3.5 h-3.5" />
@@ -305,10 +305,10 @@ const InspectorContent: React.FC<SidebarRightProps> = ({
         <button
           type="button"
           onClick={() => setActiveTab('layers')}
-          className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
             activeTab === 'layers'
-              ? 'bg-blue-600/20 text-blue-300 border border-blue-500/40'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'bg-zinc-800 text-white'
+              : 'text-zinc-400 hover:text-zinc-200'
           }`}
         >
           <Layers className="w-3.5 h-3.5" />
@@ -317,10 +317,10 @@ const InspectorContent: React.FC<SidebarRightProps> = ({
         <button
           type="button"
           onClick={() => setActiveTab('info')}
-          className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
             activeTab === 'info'
-              ? 'bg-blue-600/20 text-blue-300 border border-blue-500/40'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'bg-zinc-800 text-white'
+              : 'text-zinc-400 hover:text-zinc-200'
           }`}
         >
           <Info className="w-3.5 h-3.5" />
@@ -509,9 +509,9 @@ const InspectorContent: React.FC<SidebarRightProps> = ({
             <button
               type="button"
               onClick={onAutoDetectCurrent}
-              className="flex-1 flex items-center justify-center gap-1 text-xs py-1.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-lg font-medium"
+              className="flex-1 flex items-center justify-center gap-1.5 text-xs py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-100 rounded-md font-medium border border-zinc-700"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <ScanSearch className="w-3.5 h-3.5 text-blue-400" />
               Auto-Detect
             </button>
             <button

@@ -9,11 +9,6 @@ interface ModalDialogProps {
   children: React.ReactNode;
 }
 
-/**
- * Accessible native <dialog> modal wrapper.
- * Supports Esc / mobile back gesture, light dismiss on outside press+release,
- * and overscroll containment without locking body scroll.
- */
 export const ModalDialog: React.FC<ModalDialogProps> = ({
   isOpen,
   onClose,
@@ -87,7 +82,7 @@ export const ModalDialog: React.FC<ModalDialogProps> = ({
         }
         pressedOutsideRef.current = false;
       }}
-      className={`m-auto w-[min(94dvw,42rem)] max-h-[90dvh] rounded-2xl border border-slate-700/80 bg-[#0f172a] p-0 text-slate-100 shadow-2xl open:flex open:flex-col overflow-hidden ${className}`}
+      className={`m-auto w-[min(94dvw,42rem)] max-h-[90dvh] rounded-xl border border-zinc-800 bg-[#111114] p-0 text-zinc-100 shadow-2xl open:flex open:flex-col overflow-hidden ${className}`}
     >
       {children}
     </dialog>

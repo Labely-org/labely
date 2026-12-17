@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Sparkles, Zap, Cpu, Globe } from 'lucide-react';
+import { X, ScanSearch, Cpu, Globe } from 'lucide-react';
 import { Annotation, Category, ImageItem } from '../types/annotation';
 import { detectObjectsFromImage, detectObjectsWithEndpoint } from '../utils/aiHeuristics';
 import { ModalDialog } from './ModalDialog';
@@ -80,27 +80,27 @@ export const AutoAnnotateModal: React.FC<AutoAnnotateModalProps> = ({
 
   return (
     <ModalDialog isOpen={isOpen} onClose={onClose} labelledBy="auto-ai-title">
-      <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-slate-800 shrink-0">
+      <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-zinc-800 shrink-0">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-lg bg-gradient-to-tr from-indigo-600 to-purple-600 text-white">
-            <Sparkles className="w-5 h-5" />
+          <div className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-blue-400">
+            <ScanSearch className="w-4 h-4" />
           </div>
           <div>
-            <h1 id="auto-ai-title" className="text-base font-bold text-white">
-              CV Auto-Annotation Engine
+            <h1 id="auto-ai-title" className="text-sm sm:text-base font-semibold text-white">
+              CV Auto-Detection
             </h1>
-            <p className="text-xs text-slate-400">
-              Analyze image pixels locally or connect your own inference server
+            <p className="text-xs text-zinc-400">
+              Analyze image pixels locally or connect a custom inference endpoint
             </p>
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close AI modal"
-          className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+          aria-label="Close auto-detection modal"
+          className="p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
       </div>
 
@@ -225,11 +225,11 @@ export const AutoAnnotateModal: React.FC<AutoAnnotateModalProps> = ({
         )}
       </div>
 
-      <div className="flex items-center justify-end gap-3 px-4 sm:px-6 py-4 border-t border-slate-800 bg-slate-900/60 shrink-0 pb-safe">
+      <div className="flex items-center justify-end gap-2.5 px-4 sm:px-6 py-3.5 border-t border-zinc-800 bg-zinc-950/60 shrink-0 pb-safe">
         <button
           type="button"
           onClick={onClose}
-          className="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800"
+          className="px-3.5 py-2 rounded-md text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-800"
         >
           Cancel
         </button>
@@ -238,10 +238,10 @@ export const AutoAnnotateModal: React.FC<AutoAnnotateModalProps> = ({
           onClick={handleRun}
           disabled={isProcessing || (engine === 'custom_api' && !endpointUrl.trim())}
           autoFocus
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-purple-600/30 disabled:opacity-50"
+          className="flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white disabled:opacity-50"
         >
-          <Zap className="w-4 h-4" />
-          {isProcessing ? 'Analyzing Pixels...' : 'Run Auto-Detect'}
+          <ScanSearch className="w-3.5 h-3.5" />
+          {isProcessing ? 'Analyzing...' : 'Run Detection'}
         </button>
       </div>
     </ModalDialog>

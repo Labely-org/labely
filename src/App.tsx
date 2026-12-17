@@ -678,7 +678,7 @@ export function App() {
 
   return (
     <div
-      className={`flex flex-col bg-[#070a13] text-slate-100 font-sans ${
+      className={`flex flex-col bg-[#09090b] text-zinc-100 font-sans ${
         activeView === 'landing' ? 'min-h-[100dvh] w-full' : 'h-[100dvh] w-full overflow-hidden'
       }`}
     >
@@ -754,7 +754,7 @@ export function App() {
                   onOpenShortcuts={() => setIsShortcutsOpen(true)}
                 />
 
-                <main className="flex-1 h-full relative overflow-hidden bg-[#070b14] min-w-0">
+                <main className="flex-1 h-full relative overflow-hidden bg-[#09090b] min-w-0">
                   <AnnotationCanvas
                     currentImage={currentImage}
                     categories={categories}

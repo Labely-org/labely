@@ -49,28 +49,27 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
 
   return (
     <footer
-      className={`bg-[#090d18] border-t border-slate-800/80 flex flex-col z-20 select-none shrink-0 transition-all ${
-        collapsed ? 'h-10' : 'h-24 sm:h-28'
+      className={`bg-[#0e0e11] border-t border-zinc-800 flex flex-col z-20 select-none shrink-0 transition-all ${
+        collapsed ? 'h-9' : 'h-24 sm:h-28'
       }`}
     >
-      {/* Top Gallery Control Bar */}
-      <div className="flex items-center justify-between gap-2 px-2.5 sm:px-4 py-1 border-b border-slate-800/60 text-xs text-slate-400 shrink-0 min-h-9">
+      <div className="flex items-center justify-between gap-2 px-2.5 sm:px-4 py-1 border-b border-zinc-800/80 text-xs text-zinc-400 shrink-0 min-h-9">
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
-            className="flex items-center gap-1 text-slate-200 hover:text-white font-semibold shrink-0"
+            className="flex items-center gap-1 text-zinc-200 hover:text-white font-medium shrink-0"
             title={collapsed ? 'Expand filmstrip' : 'Collapse filmstrip'}
           >
             {collapsed ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             <span className="hidden sm:inline">Filmstrip</span>
           </button>
 
-          <span className="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded font-mono text-[11px] shrink-0">
+          <span className="px-1.5 py-0.5 bg-zinc-900 text-zinc-300 border border-zinc-800 rounded font-mono text-[11px] shrink-0">
             {currentIndex >= 0 ? currentIndex + 1 : 0}/{images.length}
           </span>
 
-          <div className="hidden sm:flex items-center gap-0.5 bg-slate-900 p-0.5 rounded-lg border border-slate-800">
+          <div className="hidden sm:flex items-center gap-0.5 bg-zinc-950 p-0.5 rounded-md border border-zinc-800">
             {(['all', 'labeled', 'unlabeled', 'reviewed'] as const).map((mode) => (
               <button
                 key={mode}
@@ -78,8 +77,8 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
                 onClick={() => onFilterStatusChange(mode)}
                 className={`px-2 py-0.5 rounded capitalize text-[11px] transition-colors ${
                   filterStatus === mode
-                    ? 'bg-blue-600 text-white font-medium'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-zinc-800 text-white font-medium'
+                    : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 {mode}
@@ -88,14 +87,13 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
           </div>
         </div>
 
-        {/* Navigation & Upload */}
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={onPrevImage}
             title="Previous Image (A)"
             aria-label="Previous image"
-            className="flex items-center gap-1 px-2 py-1 bg-slate-800/80 hover:bg-slate-700 text-slate-200 rounded-lg text-xs"
+            className="flex items-center gap-1 px-2 py-1 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 rounded-md text-xs"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Prev</span>
@@ -105,7 +103,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
             onClick={onNextImage}
             title="Next Image (D)"
             aria-label="Next image"
-            className="flex items-center gap-1 px-2 py-1 bg-slate-800/80 hover:bg-slate-700 text-slate-200 rounded-lg text-xs"
+            className="flex items-center gap-1 px-2 py-1 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 rounded-md text-xs"
           >
             <span className="hidden sm:inline">Next</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -125,7 +123,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex items-center gap-1 px-2.5 py-1 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-medium shadow-sm"
+            className="flex items-center gap-1 px-2.5 py-1 bg-blue-600 hover:bg-blue-500 text-white rounded-md text-xs font-medium"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Add</span>

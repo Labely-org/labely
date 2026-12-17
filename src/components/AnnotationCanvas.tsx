@@ -4,7 +4,7 @@ import {
   X,
   Undo2,
   Wand2,
-  Sparkles,
+  ScanLine,
   Copy,
   Trash2,
   Lock,
@@ -406,7 +406,7 @@ export const AnnotationCanvas: React.FC<AnnotationCanvasProps> = ({
     ctx.clearRect(0, 0, cw, ch);
 
     // Subtle workspace backdrop + dot grid
-    ctx.fillStyle = '#070b14';
+    ctx.fillStyle = '#09090b';
     ctx.fillRect(0, 0, cw, ch);
 
     ctx.save();
@@ -1307,7 +1307,7 @@ export const AnnotationCanvas: React.FC<AnnotationCanvasProps> = ({
     <div
       ref={containerRef}
       style={{ touchAction: 'none' }}
-      className={`relative w-full h-full overflow-hidden select-none bg-[#070b14] ${cursorClass}`}
+      className={`relative w-full h-full overflow-hidden select-none bg-[#09090b] ${cursorClass}`}
       onWheel={handleWheel}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -1467,9 +1467,9 @@ export const AnnotationCanvas: React.FC<AnnotationCanvasProps> = ({
                 type="button"
                 onClick={handleSnapSelectedBox}
                 title="Snap bounding box tightly to image edges"
-                className="flex items-center gap-1 px-2 py-1 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-300 border border-indigo-500/30 whitespace-nowrap"
+                className="flex items-center gap-1 px-2 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 whitespace-nowrap"
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <ScanLine className="w-3.5 h-3.5 text-blue-400" />
                 <span className="hidden sm:inline">Snap Edges</span>
               </button>
             )}
