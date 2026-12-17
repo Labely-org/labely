@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://labely.org/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://labely.org/apple-touch-icon.png</image:loc>
+      <image:title>Labely — Open Source Computer Vision Annotation Studio</image:title>
+      <image:caption>Privacy-first, zero-setup image annotation tool for Bounding Boxes, Polygons, OBB, Keypoints, and YOLO/COCO export on Desktop, Mobile, and Web.</image:caption>
+    </image:image>
   </url>
 </urlset>

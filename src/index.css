@@ -5,31 +5,241 @@
     --color-brand: #3b82f6;
     --color-brand-accent: #6366f1;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --target-size: 24px;
   }
 
+  @media (pointer: coarse) {
+    :root {
+      --target-size: 44px;
+    }
+  }
+
+  html,
   body {
     margin: 0;
     padding: 0;
     font-family: var(--font-sans);
-    background-color: #0b0f19;
+    background-color: #070a13;
     color: #f1f5f9;
-    overflow-x: hidden;
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  /* Custom scrollbar */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* Touch-friendly target minimums on coarse pointer devices */
+  @media (pointer: coarse) {
+    .touch-target {
+      min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
+    }
+  }
+
+  /* Native modal dialog scroll containment */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(6px);
+  }
+
+  /* Custom subtle scrollbars */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0f172a;
+    background: #0b1020;
   }
   ::-webkit-scrollbar-thumb {
     background: #334155;
-    border-radius: 3px;
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #475569;
+  }
+}
+
+/* Native <dialog> scroll-snap slide-over drawer */
+.LabelyDrawer {
+  --drawer-width: min(22rem, 86dvw, 100dvw - 24px);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: 100dvw;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.LabelyDrawer::backdrop {
+  background: #000;
+  backdrop-filter: none;
+  opacity: calc(var(--drawer-backdrop) * 0.65);
+}
+
+.LabelyDrawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100dvw;
+  width: 100%;
+  height: 100%;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.LabelyDrawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .LabelyDrawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.LabelyDrawer-scroller::after {
+  content: '';
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.LabelyDrawer-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  overflow-y: auto;
+  scroll-snap-align: start;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .LabelyDrawer {
+    timeline-scope: --labely-drawer-fade;
+    animation: labely-drawer-backdrop linear both;
+    animation-timeline: --labely-drawer-fade;
+  }
+
+  .LabelyDrawer-scroller {
+    scroll-timeline: --labely-drawer-fade x;
+  }
+
+  @property --drawer-backdrop {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @keyframes labely-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+}
+
+/* Safe area padding helpers */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top, 0px));
+}
+
+/* Container-query responsive table */
+.LabelyTable-wrap {
+  container-type: inline-size;
+  overflow: auto;
+  max-inline-size: 100%;
+}
+
+.LabelyTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  --col-1: "Capability";
+  --col-2: "Labely";
+  --col-3: "Roboflow";
+  --col-4: "CVAT / Labelme";
+}
+
+.LabelyTable thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+.LabelyTable tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: #0b101d;
+}
+
+@container (width < 640px) {
+  .LabelyTable,
+  .LabelyTable thead,
+  .LabelyTable tbody,
+  .LabelyTable tr,
+  .LabelyTable th,
+  .LabelyTable td {
+    display: block;
+  }
+
+  .LabelyTable thead {
+    display: none;
+  }
+
+  .LabelyTable tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid #1e293b;
+    border-radius: 0.75rem;
+    background: #0b101d;
+    overflow: hidden;
+  }
+
+  .LabelyTable tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #0f172a;
+    border-bottom: 1px solid #1e293b;
+  }
+
+  .LabelyTable td::before {
+    font-weight: 600;
+    color: #94a3b8;
+    margin-inline-end: 0.5rem;
+  }
+
+  .LabelyTable td:nth-child(2)::before {
+    content: var(--col-2) ": ";
+    color: #60a5fa;
+  }
+
+  .LabelyTable td:nth-child(3)::before {
+    content: var(--col-3) ": ";
+  }
+
+  .LabelyTable td:nth-child(4)::before {
+    content: var(--col-4) ": ";
   }
 }

@@ -1,22 +1,41 @@
 {
+  "id": "/",
   "short_name": "Labely",
-  "name": "Labely — Open Source Annotation Studio",
-  "description": "Privacy-first computer vision dataset annotation tool",
+  "name": "Labely — Open Source Computer Vision Annotation Studio",
+  "description": "Privacy-first, zero-setup computer vision dataset annotation studio for Desktop, Mobile, and Web. Export YOLOv8/v11, COCO, Pascal VOC, and Labelme.",
   "icons": [
     {
       "src": "/favicon.svg",
       "type": "image/svg+xml",
-      "sizes": "any"
+      "sizes": "any",
+      "purpose": "any"
     },
     {
       "src": "/apple-touch-icon.png",
       "type": "image/png",
-      "sizes": "180x180"
+      "sizes": "180x180",
+      "purpose": "any maskable"
     }
   ],
-  "start_url": "./",
+  "start_url": "./#studio",
+  "scope": "./",
   "background_color": "#070a13",
-  "theme_color": "#3b82f6",
+  "theme_color": "#2563eb",
   "display": "standalone",
-  "orientation": "any"
+  "orientation": "any",
+  "categories": ["developer", "productivity", "utilities"],
+  "shortcuts": [
+    {
+      "name": "Annotate Studio",
+      "short_name": "Studio",
+      "description": "Launch the computer vision labeling canvas",
+      "url": "./#studio"
+    },
+    {
+      "name": "Dataset Hub",
+      "short_name": "Dataset",
+      "description": "Organize splits, review status, and batch auto-detect",
+      "url": "./#dataset"
+    }
+  ]
 }

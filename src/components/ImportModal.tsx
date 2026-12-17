@@ -1,22 +1,14 @@
 import React, { useState, useRef } from 'react';
-import {
-  X,
-  Upload,
-  FileText,
-  Image as ImageIcon,
-  CheckCircle2,
-  FolderOpen,
-  Sparkles,
-} from 'lucide-react';
-import { Category, ImageItem } from '../types/annotation';
+import { X, Upload, FolderOpen, Sparkles } from 'lucide-react';
+import { Annotation, Category, ImageItem } from '../types/annotation';
 import {
   parseYoloTxt,
   parseCocoJson,
   parseLabelmeJson,
   uid,
-  getRandomColor,
 } from '../utils/importFormats';
 import { SAMPLE_IMAGES, DEFAULT_CATEGORIES } from '../assets/sampleImages';
+import { ModalDialog } from './ModalDialog';
 
 interface ImportModalProps {
   isOpen: boolean;
@@ -36,8 +28,6 @@ export const ImportModal: React.FC<ImportModalProps> = ({
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  if (!isOpen) return null;
-
   const handleFiles = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
     setIsProcessing(true);
@@ -45,12 +35,12 @@ export const ImportModal: React.FC<ImportModalProps> = ({
 
     try {
       const imageFiles: File[] = [];
-      const txtFiles: Map<string, string> = new Map();
+      const txtFiles = new Map<string, string>();
       let cocoData: any = null;
-      let labelmeDataList: { baseName: string; json: any }[] = [];
+      let labelyBackup: any = null;
+      const labelmeDataList: { baseName: string; json: any }[] = [];
       let currentCategories: Category[] = [...categories];
 
-      // Step 1: Segregate files
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
         const ext = file.name.split('.').pop()?.toLowerCase();
@@ -65,16 +55,12 @@ export const ImportModal: React.FC<ImportModalProps> = ({
           try {
             const text = await file.text();
             const parsed = JSON.parse(text);
-            if (parsed.images && parsed.annotations) {
+            if (parsed.generator?.includes('Labely')) {
+              labelyBackup = parsed;
+            } else if (parsed.images && parsed.annotations) {
               cocoData = parsed;
             } else if (parsed.shapes) {
               labelmeDataList.push({ baseName: base, json: parsed });
-            } else if (parsed.generator?.includes('Labely')) {
-              // Full labely project
-              onImportComplete(parsed.images, parsed.categories, importMode);
-              setIsProcessing(false);
-              onClose();
-              return;
             }
           } catch (e) {
             console.error('Error parsing JSON:', file.name, e);
@@ -82,8 +68,35 @@ export const ImportModal: React.FC<ImportModalProps> = ({
         }
       }
 
-      // Step 2: Parse COCO if present
-      let cocoMap = new Map<string, any[]>();
+      if (labelyBackup && Array.isArray(labelyBackup.images)) {
+        const imgFileByName = new Map(imageFiles.map((f) => [f.name, f]));
+        const restoredCats: Category[] = labelyBackup.categories || currentCategories;
+        const restoredImages: ImageItem[] = [];
+
+        for (const item of labelyBackup.images) {
+          const matchedFile = imgFileByName.get(item.name);
+          if (!matchedFile && !item.src) continue;
+          const src = matchedFile ? URL.createObjectURL(matchedFile) : item.src;
+          restoredImages.push({
+            ...item,
+            src,
+            file: matchedFile,
+          });
+        }
+
+        if (restoredImages.length > 0) {
+          onImportComplete(restoredImages, restoredCats, importMode);
+          onClose();
+          return;
+        }
+        setStatusMessage(
+          'Labely project JSON found — please select the matching image files together with labely_project.json.'
+        );
+        setIsProcessing(false);
+        return;
+      }
+
+      let cocoMap = new Map<string, Annotation[]>();
       if (cocoData) {
         const { categories: updatedCats, annotationsByImage } = parseCocoJson(
           cocoData,
@@ -93,14 +106,12 @@ export const ImportModal: React.FC<ImportModalProps> = ({
         cocoMap = annotationsByImage;
       }
 
-      // Step 3: Build ImageItems
       const newImages: ImageItem[] = [];
 
       for (const imgFile of imageFiles) {
         const base = imgFile.name.substring(0, imgFile.name.lastIndexOf('.')) || imgFile.name;
         const objectUrl = URL.createObjectURL(imgFile);
 
-        // Get natural dimensions
         const dims = await new Promise<{ w: number; h: number }>((resolve) => {
           const img = new Image();
           img.onload = () => resolve({ w: img.naturalWidth || 800, h: img.naturalHeight || 600 });
@@ -108,20 +119,14 @@ export const ImportModal: React.FC<ImportModalProps> = ({
           img.src = objectUrl;
         });
 
-        let anns: any[] = [];
+        let anns: Annotation[] = [];
 
-        // Check YOLO TXT
         if (txtFiles.has(base)) {
-          const txt = txtFiles.get(base)!;
-          anns = parseYoloTxt(txt, dims.w, dims.h, currentCategories);
+          anns = parseYoloTxt(txtFiles.get(base)!, dims.w, dims.h, currentCategories);
         }
-
-        // Check COCO
         if (cocoMap.has(imgFile.name)) {
           anns = cocoMap.get(imgFile.name)!;
         }
-
-        // Check Labelme
         const matchLabelme = labelmeDataList.find((l) => l.baseName === base);
         if (matchLabelme) {
           const { categories: updatedCats, annotations } = parseLabelmeJson(
@@ -147,140 +152,143 @@ export const ImportModal: React.FC<ImportModalProps> = ({
 
       if (newImages.length > 0) {
         onImportComplete(newImages, currentCategories, importMode);
+        setStatusMessage(null);
         onClose();
       } else {
-        setStatusMessage('No valid images were recognized in the selection.');
+        setStatusMessage('No valid image files were found in the selection.');
       }
     } catch (err) {
       console.error('Import error:', err);
-      setStatusMessage('Error importing files. Please check file format.');
+      setStatusMessage('Error importing files. Please check the file format.');
     } finally {
       setIsProcessing(false);
     }
   };
 
-  const handleLoadSample = () => {
-    onImportComplete(SAMPLE_IMAGES, DEFAULT_CATEGORIES, 'replace');
-    onClose();
-  };
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-      <div className="bg-[#0f172a] border border-slate-700/80 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col">
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-emerald-600/20 text-emerald-400">
-              <Upload className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-white">Import Dataset</h2>
-              <p className="text-xs text-slate-400">
-                Load images and existing annotations (YOLO txt, COCO, Labelme JSON)
-              </p>
-            </div>
+    <ModalDialog isOpen={isOpen} onClose={onClose} labelledBy="import-dialog-title">
+      <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-slate-800 shrink-0">
+        <div className="flex items-center gap-2.5">
+          <div className="p-2 rounded-lg bg-emerald-600/20 text-emerald-400">
+            <Upload className="w-5 h-5" />
           </div>
-          <button
-            onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div>
+            <h1 id="import-dialog-title" className="text-base font-bold text-white">
+              Import Dataset
+            </h1>
+            <p className="text-xs text-slate-400">
+              Pair images with YOLO .txt, COCO .json, or Labelme .json
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close import modal"
+          className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+        >
+          <X className="w-5 h-5" />
+        </button>
+      </div>
+
+      <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 pb-safe">
+        <div
+          onClick={() => !isProcessing && fileInputRef.current?.click()}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault();
+            handleFiles(e.dataTransfer.files);
+          }}
+          className="border-2 border-dashed border-slate-700 hover:border-blue-500 hover:bg-blue-950/10 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-all group"
+        >
+          <input
+            ref={fileInputRef}
+            type="file"
+            multiple
+            accept="image/*,.txt,.json"
+            className="hidden"
+            onChange={(e) => {
+              handleFiles(e.target.files);
+              e.target.value = '';
+            }}
+          />
+          <div className="w-12 h-12 rounded-2xl bg-slate-800 group-hover:bg-blue-600/20 text-slate-400 group-hover:text-blue-400 flex items-center justify-center mb-3 transition-colors">
+            <FolderOpen className="w-6 h-6" />
+          </div>
+          <h2 className="text-sm font-semibold text-white mb-1">
+            {isProcessing ? 'Importing...' : 'Tap or drag images & label files'}
+          </h2>
+          <p className="text-xs text-slate-400 max-w-sm mb-3">
+            Select images (.png, .jpg) along with matching .txt or .json annotation files.
+          </p>
+          <div className="flex flex-wrap justify-center gap-1.5">
+            {['YOLO TXT', 'COCO JSON', 'Labelme JSON', 'Labely Backup'].map((tag) => (
+              <span
+                key={tag}
+                className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
 
-        {/* Content */}
-        <div className="p-6 space-y-5">
-          {/* Dropzone */}
-          <div
-            onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-slate-700 hover:border-blue-500 hover:bg-blue-950/10 rounded-2xl p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-all group"
-          >
-            <input
-              ref={fileInputRef}
-              type="file"
-              multiple
-              accept="image/*,.txt,.json,.xml"
-              className="hidden"
-              onChange={(e) => handleFiles(e.target.files)}
-            />
-            <div className="w-14 h-14 rounded-2xl bg-slate-800 group-hover:bg-blue-600/20 text-slate-400 group-hover:text-blue-400 flex items-center justify-center mb-3 transition-colors">
-              <FolderOpen className="w-7 h-7" />
-            </div>
-            <h4 className="text-sm font-semibold text-white mb-1">
-              Click to select or drag and drop files
-            </h4>
-            <p className="text-xs text-slate-400 max-w-sm mb-3">
-              Select your images (.png, .jpg) alongside their annotation files (.txt, .json). Labely
-              automatically pairs matching names!
-            </p>
-            <div className="flex gap-2">
-              <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
-                YOLO TXT
-              </span>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
-                COCO JSON
-              </span>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
-                Labelme JSON
-              </span>
-            </div>
+        {statusMessage && (
+          <div className="p-3 bg-blue-950/40 border border-blue-900/50 rounded-xl text-xs text-blue-200 text-center">
+            {statusMessage}
           </div>
+        )}
 
-          {statusMessage && (
-            <div className="p-3 bg-blue-950/40 border border-blue-900/50 rounded-xl text-xs text-blue-200 text-center font-mono">
-              {statusMessage}
-            </div>
-          )}
-
-          {/* Import Mode Options */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-slate-900/50 border border-slate-800 text-xs">
-            <span className="text-slate-300 font-medium">Dataset Action:</span>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => setImportMode('merge')}
-                className={`px-3 py-1 rounded-lg transition-colors ${
-                  importMode === 'merge'
-                    ? 'bg-blue-600 text-white font-medium'
-                    : 'bg-slate-800 text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                Merge with Current
-              </button>
-              <button
-                type="button"
-                onClick={() => setImportMode('replace')}
-                className={`px-3 py-1 rounded-lg transition-colors ${
-                  importMode === 'replace'
-                    ? 'bg-blue-600 text-white font-medium'
-                    : 'bg-slate-800 text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                Replace Entire Dataset
-              </button>
-            </div>
-          </div>
-
-          {/* Load Sample Dataset */}
-          <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between">
-            <div>
-              <span className="text-xs font-semibold text-white block">
-                Want to test instantly without uploading?
-              </span>
-              <span className="text-[11px] text-slate-400">
-                Load our autonomous driving and drone aerial sample dataset.
-              </span>
-            </div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-900/50 border border-slate-800 text-xs">
+          <span className="text-slate-300 font-medium">Import Behavior:</span>
+          <div className="flex gap-2">
             <button
-              onClick={handleLoadSample}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-lg text-xs font-medium shadow transition-all"
+              type="button"
+              onClick={() => setImportMode('merge')}
+              className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg transition-colors ${
+                importMode === 'merge'
+                  ? 'bg-blue-600 text-white font-medium'
+                  : 'bg-slate-800 text-slate-400 hover:text-slate-200'
+              }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              Load Sample Data
+              Merge
+            </button>
+            <button
+              type="button"
+              onClick={() => setImportMode('replace')}
+              className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg transition-colors ${
+                importMode === 'replace'
+                  ? 'bg-blue-600 text-white font-medium'
+                  : 'bg-slate-800 text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Replace All
             </button>
           </div>
         </div>
+
+        <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span className="text-xs font-semibold text-white block">
+              Load Built-in Demo Dataset
+            </span>
+            <span className="text-[11px] text-slate-400">
+              Autonomous driving, aerial OBB, and retail shelf sample scenes.
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              onImportComplete(SAMPLE_IMAGES, DEFAULT_CATEGORIES, 'replace');
+              onClose();
+            }}
+            className="flex items-center justify-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-lg text-xs font-medium shadow shrink-0"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            Load Samples
+          </button>
+        </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 };

@@ -9,7 +9,11 @@ export interface BaseAnnotation {
   id: string;
   classId: string;
   locked?: boolean;
+  hidden?: boolean;
+  occluded?: boolean;
+  truncated?: boolean;
   label?: string;
+  notes?: string;
   confidence?: number;
 }
 
@@ -29,11 +33,11 @@ export interface PolygonAnnotation extends BaseAnnotation {
 
 export interface OBBAnnotation extends BaseAnnotation {
   type: 'obb';
-  cx: number;      // Center x
-  cy: number;      // Center y
+  cx: number; // Center x
+  cy: number; // Center y
   width: number;
   height: number;
-  angle: number;   // In degrees (0 - 360)
+  angle: number; // In degrees (0 - 360)
 }
 
 export interface PointAnnotation extends BaseAnnotation {
@@ -63,6 +67,8 @@ export interface Category {
 
 export type DatasetSplit = 'train' | 'val' | 'test';
 
+export type ImageStatus = 'unlabeled' | 'in_progress' | 'labeled' | 'reviewed' | 'null';
+
 export interface ImageItem {
   id: string;
   name: string;
@@ -70,7 +76,7 @@ export interface ImageItem {
   width: number;
   height: number;
   annotations: Annotation[];
-  status: 'unlabeled' | 'in_progress' | 'labeled' | 'reviewed';
+  status: ImageStatus;
   tags?: string[];
   split?: DatasetSplit;
   file?: File;
@@ -80,16 +86,32 @@ export type ToolMode =
   | 'select'
   | 'rect'
   | 'polygon'
+  | 'lasso'
   | 'obb'
   | 'point'
   | 'polyline'
   | 'wand'
   | 'pan';
 
+export type WorkspaceView = 'landing' | 'dataset' | 'studio';
+
 export interface ViewTransform {
   scale: number;
   offsetX: number;
   offsetY: number;
+}
+
+export interface CanvasDisplaySettings {
+  brightness: number; // 50 - 200 (%)
+  contrast: number; // 50 - 200 (%)
+  saturation: number; // 0 - 200 (%)
+  opacity: number; // 0.05 - 0.8
+  showLabels: boolean;
+  showAnnotations: boolean;
+  focusSelected: boolean;
+  showCrosshair: boolean;
+  snapToEdges: boolean;
+  twoClickBox: boolean;
 }
 
 export type ExportFormat = 'yolo' | 'coco' | 'voc' | 'labelme' | 'csv' | 'labely_json';

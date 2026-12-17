@@ -1,0 +1,27 @@
+# Labely
+
+> Privacy-first, zero-setup, open-source computer vision annotation studio running 100% client-side in Web browsers (Desktop & Mobile), Electron Desktop (macOS, Windows, Linux), and Docker.
+
+- Canonical URL: https://labely.org/
+- Source Code (MIT License): https://github.com/zorthana/labely
+- Primary Capabilities: Image dataset curation, object detection labeling, instance segmentation, oriented bounding boxes (OBB), keypoints, polylines, client-side Smart Wand segmentation, and ML dataset export.
+
+## Core Annotation Tools
+- Bounding Boxes (`Rect`) with 8-handle resize, 2-click box mode, and Sobel edge-snapping.
+- Polygons & Freehand Lasso with vertex dragging, edge-midpoint vertex insertion, and RDP simplification.
+- Smart Wand (`W`): Edge-aware perceptual flood-fill segmentation with Moore-Neighbor contour tracing and live tolerance tuning.
+- Oriented Bounding Boxes (`OBB`) with local-axis 4-corner resize and angle rotation stalk for aerial/drone datasets.
+- Keypoints (`Point`) and Polylines (`Lane/Path`).
+- Client-Side Auto-Detect: Color-contrast saliency + Sobel edge energy + connected components + NMS, plus optional custom HTTP inference endpoint support (Roboflow/FastAPI compatible).
+
+## Mobile & Touch Support
+- Native multi-touch pinch-to-zoom and two-finger pan (`PointerEvent` + `touch-action: none`).
+- Live 2.2x Touch Precision Magnifier Loupe offset above the fingertip while drawing or editing.
+- Swipeable mobile inspector drawer (`Classes`, `Layers`, `Meta`) and compact bottom tool strip.
+
+## Supported Import & Export Formats
+- Export ZIP archives: YOLOv5 / YOLOv8 / YOLOv11 (`data.yaml` + train/val/test split), MS COCO JSON (bbox, polygon, OBB, keypoints), Pascal VOC XML, Labelme JSON, CSV, and Labely Project JSON Backup.
+- Import: Images paired with YOLO `.txt`, COCO `.json`, Labelme `.json`, or Labely backup archives.
+
+## Privacy & Pricing
+- 100% free and MIT open source. No image limits, no cloud uploads required; datasets persist locally in browser IndexedDB.

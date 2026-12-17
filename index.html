@@ -2,38 +2,163 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Primary Meta Tags -->
-    <title>Labely — Open Source Computer Vision Annotation Studio</title>
-    <meta name="title" content="Labely — Open Source Computer Vision Annotation Studio" />
-    <meta name="description" content="Privacy-first, zero-setup dataset annotation tool for Windows, Linux, and Web. Label bounding boxes, polygons, oriented bounding boxes (OBB), and keypoints. Export directly to YOLOv8/v11, COCO, and Pascal VOC." />
-    <meta name="keywords" content="image annotation, computer vision, yolo annotation, coco dataset, labelme alternative, cvat alternative, bounding box, polygon segmentation, obb, open source annotation" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Labely — Open Source Computer Vision Annotation Studio (YOLO, COCO, OBB)</title>
+    <meta
+      name="title"
+      content="Labely — Open Source Computer Vision Annotation Studio (YOLO, COCO, OBB)"
+    />
+    <meta
+      name="description"
+      content="Free, privacy-first Roboflow & CVAT alternative. Label bounding boxes, polygons, Smart Wand masks, OBB, and keypoints on Desktop, Mobile Phone, and Web. Export YOLOv8/v11, COCO, VOC, and Labelme."
+    />
+    <meta
+      name="keywords"
+      content="image annotation tool, computer vision annotation, roboflow alternative, cvat alternative, labelme alternative, yolo annotation tool, coco dataset labeling, oriented bounding box obb, mobile image annotation, open source data labeling"
+    />
     <meta name="author" content="Labely Community" />
-    
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://labely.org/" />
+    <link rel="alternate" type="text/plain" title="Labely LLM Context" href="https://labely.org/llms.txt" />
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Labely" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://labely.org/" />
-    <meta property="og:title" content="Labely — Open Source Computer Vision Annotation Studio" />
-    <meta property="og:description" content="Privacy-first, zero-setup dataset annotation tool. Works in browser and native Windows/Linux desktop. 100% Client-side privacy." />
-    
+    <meta
+      property="og:title"
+      content="Labely — Open Source Computer Vision Annotation Studio"
+    />
+    <meta
+      property="og:description"
+      content="Privacy-first, zero-setup dataset annotation tool for Desktop, Mobile & Web. Smart Wand segmentation, pinch-to-zoom touch loupe, and 1-click YOLO/COCO/VOC export."
+    />
+    <meta property="og:image" content="https://labely.org/apple-touch-icon.png" />
+
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://labely.org/" />
-    <meta property="twitter:title" content="Labely — Open Source Computer Vision Annotation Studio" />
-    <meta property="twitter:description" content="Privacy-first, zero-setup dataset annotation tool. Works in browser and native Windows/Linux desktop. 100% Client-side privacy." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://labely.org/" />
+    <meta
+      name="twitter:title"
+      content="Labely — Open Source Computer Vision Annotation Studio"
+    />
+    <meta
+      name="twitter:description"
+      content="Annotate Bounding Boxes, Polygons, OBB & Keypoints on Desktop or Phone. 100% client-side privacy. Export YOLOv8/v11, COCO & VOC."
+    />
+    <meta name="twitter:image" content="https://labely.org/apple-touch-icon.png" />
 
     <!-- Favicon & PWA -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#2563eb" />
+    <meta name="theme-color" content="#070a13" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-    <!-- Google Font: Inter -->
+    <!-- Structured Data (JSON-LD for Search, AEO & GEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://labely.org/#website",
+            "url": "https://labely.org/",
+            "name": "Labely",
+            "description": "Open-source, privacy-first computer vision annotation studio for web, desktop, and mobile."
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://labely.org/#organization",
+            "name": "Labely Community",
+            "url": "https://labely.org/",
+            "sameAs": ["https://github.com/zorthana/labely"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://labely.org/#app",
+            "name": "Labely Annotation Studio",
+            "url": "https://labely.org/",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Computer Vision Data Labeling",
+            "operatingSystem": "Web, iOS, Android, macOS, Windows, Linux",
+            "softwareVersion": "2.0.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "codeRepository": "https://github.com/zorthana/labely",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Bounding Box annotation with 8-handle resize, 2-click mode, and Sobel edge-snapping",
+              "Polygon segmentation, Freehand Lasso, and edge-midpoint vertex insertion",
+              "Smart Wand perceptual flood-fill segmentation with Moore-Neighbor contour tracing",
+              "Oriented Bounding Box (OBB) with corner resize and angle rotation",
+              "Mobile multi-touch pinch-to-zoom, 2-finger pan, and 2.2x precision touch loupe",
+              "100% client-side IndexedDB persistence with zero mandatory cloud uploads",
+              "YOLOv5/v8/v11, MS COCO JSON, Pascal VOC XML, Labelme, and CSV export"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://labely.org/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Labely and how does it compare to Roboflow or CVAT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Labely is a free, MIT open-source, zero-setup computer vision annotation studio that runs 100% locally in your browser or desktop app. Unlike Roboflow, Labely never uploads proprietary images to third-party servers and has no dataset size caps. Unlike CVAT, Labely requires no Docker cluster or backend server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Labely work on mobile phones and tablets?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Labely supports two-finger pinch-to-zoom, two-finger panning, a 2.2x touch precision magnifier loupe above your fingertip, a swipeable inspector drawer, and touch-friendly floating controls for completing polygons and polylines on iOS and Android browsers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What annotation shapes and export formats does Labely support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Labely supports Bounding Boxes (Rect), Polygons, Freehand Lasso, Smart Wand auto-segmentation, Oriented Bounding Boxes (OBB), Keypoints, and Polylines. You can export ready-to-train ZIP archives for YOLOv5/v8/v11 (with data.yaml), MS COCO JSON, Pascal VOC XML, Labelme JSON, CSV, and full Labely Project backups."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my images uploaded to the cloud when using Labely?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. By default, all image rendering, Smart Wand segmentation, saliency auto-detection, IndexedDB storage, and ZIP exports run 100% client-side on your device. An optional custom inference endpoint can be configured only if you choose to connect your own local YOLO or SAM server."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Google Font: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body class="bg-[#070a13] text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
     <div id="root"></div>
