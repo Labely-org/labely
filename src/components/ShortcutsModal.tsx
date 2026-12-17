@@ -18,6 +18,8 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
         { key: 'G', desc: 'Freehand Lasso Mask' },
         { key: 'W', desc: 'Smart Wand Auto-Segment' },
         { key: 'O', desc: 'Oriented Bounding Box (OBB)' },
+        { key: 'Q / E  or  [ / ]', desc: 'Rotate selected OBB (-5° / +5°, Shift=1°)' },
+        { key: 'Drag Top Stalk', desc: 'Rotate OBB smoothly (Shift = 15° snap)' },
         { key: 'K', desc: 'Keypoint / Point' },
         { key: 'L', desc: 'Polyline / Lane Line' },
         { key: '1 - 9', desc: 'Select / Reassign Class' },

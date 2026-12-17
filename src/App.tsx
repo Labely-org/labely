@@ -618,7 +618,23 @@ export function App() {
       else if (key === 'r') handleToggleReviewed();
       else if (key === 'd' || e.key === 'ArrowRight') handleNextImage();
       else if (key === 'a' || e.key === 'ArrowLeft') handlePrevImage();
-      else if (e.key === 'Delete' || e.key === 'Backspace') {
+      else if (key === 'q' || key === '[') {
+        const sel = currentImage?.annotations.find((a) => a.id === selectedAnnotationId);
+        if (sel && sel.type === 'obb' && !sel.locked) {
+          e.preventDefault();
+          const step = e.shiftKey ? 1 : 5;
+          pushHistory();
+          handleUpdateAnnotation({ ...sel, angle: (sel.angle - step + 360) % 360 });
+        }
+      } else if (key === 'e' || key === ']') {
+        const sel = currentImage?.annotations.find((a) => a.id === selectedAnnotationId);
+        if (sel && sel.type === 'obb' && !sel.locked) {
+          e.preventDefault();
+          const step = e.shiftKey ? 1 : 5;
+          pushHistory();
+          handleUpdateAnnotation({ ...sel, angle: (sel.angle + step) % 360 });
+        }
+      } else if (e.key === 'Delete' || e.key === 'Backspace') {
         if (selectedAnnotationId) handleDeleteAnnotation(selectedAnnotationId);
       } else if (e.key === '?') {
         setIsShortcutsOpen((o) => !o);
@@ -646,6 +662,8 @@ export function App() {
     handleReassignAnnotationCategory,
     handleDeleteAnnotation,
     handleDuplicateAnnotation,
+    handleUpdateAnnotation,
+    pushHistory,
     handleRepeatPrevious,
     handleFitToScreen,
     handleToggleReviewed,

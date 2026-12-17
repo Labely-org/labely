@@ -10,6 +10,8 @@ import {
   Lock,
   Unlock,
   Shapes,
+  RotateCcw,
+  RotateCw,
 } from 'lucide-react';
 import {
   Annotation,
@@ -985,8 +987,15 @@ export const AnnotationCanvas: React.FC<AnnotationCanvasProps> = ({
       return;
     }
 
-    // OBB Drawing
+    // OBB Drawing (allow grabbing the selected OBB rotation handle immediately without switching to Select!)
     if (toolMode === 'obb') {
+      if (selectedAnnotation && selectedAnnotation.type === 'obb' && !selectedAnnotation.locked) {
+        const rotHandle = getObbRotationHandle(selectedAnnotation, transform.scale);
+        if (distance(imgPt, rotHandle) <= hitTolerance * 1.25) {
+          setIsRotatingOBB(true);
+          return;
+        }
+      }
       setIsDrawingRect(true);
       setRectStart(imgPt);
       return;
@@ -1463,6 +1472,46 @@ export const AnnotationCanvas: React.FC<AnnotationCanvasProps> = ({
                 <Sparkles className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Snap Edges</span>
               </button>
+            )}
+
+            {selectedAnnotation.type === 'obb' && (
+              <div className="flex items-center gap-1 bg-purple-950/50 border border-purple-500/30 rounded-lg px-1.5 py-0.5">
+                <button
+                  type="button"
+                  disabled={Boolean(selectedAnnotation.locked)}
+                  onClick={() => {
+                    onBeforeMutate();
+                    onUpdateAnnotation({
+                      ...selectedAnnotation,
+                      angle: (selectedAnnotation.angle - 15 + 360) % 360,
+                    });
+                  }}
+                  title="Rotate OBB -15° (Q)"
+                  aria-label="Rotate OBB counter-clockwise 15 degrees"
+                  className="p-1 rounded hover:bg-purple-500/20 text-purple-300 disabled:opacity-40"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+                <span className="font-mono text-[11px] text-purple-200 min-w-[2.2rem] text-center">
+                  {Math.round(selectedAnnotation.angle)}°
+                </span>
+                <button
+                  type="button"
+                  disabled={Boolean(selectedAnnotation.locked)}
+                  onClick={() => {
+                    onBeforeMutate();
+                    onUpdateAnnotation({
+                      ...selectedAnnotation,
+                      angle: (selectedAnnotation.angle + 15) % 360,
+                    });
+                  }}
+                  title="Rotate OBB +15° (E)"
+                  aria-label="Rotate OBB clockwise 15 degrees"
+                  className="p-1 rounded hover:bg-purple-500/20 text-purple-300 disabled:opacity-40"
+                >
+                  <RotateCw className="w-3.5 h-3.5" />
+                </button>
+              </div>
             )}
 
             {(selectedAnnotation.type === 'rect' || selectedAnnotation.type === 'polygon') && (
