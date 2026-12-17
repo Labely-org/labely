@@ -307,7 +307,7 @@ export const Header: React.FC<HeaderProps> = ({
                   Shortcuts
                 </button>
                 <a
-                  href="https://github.com/zorthana/labely"
+                  href="https://github.com/Labely-org/labely"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full flex items-center gap-2 px-2.5 py-2 rounded text-zinc-200 hover:bg-zinc-800"
@@ -321,7 +321,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         <a
-          href="https://github.com/zorthana/labely"
+          href="https://github.com/Labely-org/labely"
           target="_blank"
           rel="noopener noreferrer"
           title="GitHub Repository"

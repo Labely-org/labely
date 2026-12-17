@@ -14,7 +14,7 @@ Thank you for your interest in contributing to **Labely**! We welcome bug fixes,
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/zorthana/labely.git
+   git clone https://github.com/Labely-org/labely.git
    cd labely
    ```
 

@@ -3,7 +3,7 @@
 > Privacy-first, zero-setup, open-source computer vision annotation studio running 100% client-side in Web browsers (Desktop & Mobile), Electron Desktop (macOS, Windows, Linux), and Docker.
 
 - Canonical URL: https://labely.org/
-- Source Code (MIT License): https://github.com/zorthana/labely
+- Source Code (MIT License): https://github.com/Labely-org/labely
 - Primary Capabilities: Image dataset curation, object detection labeling, instance segmentation, oriented bounding boxes (OBB), keypoints, polylines, client-side Smart Wand segmentation, and ML dataset export.
 
 ## Core Annotation Tools

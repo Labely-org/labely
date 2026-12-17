@@ -80,7 +80,7 @@ function createApplicationMenu() {
         {
           label: 'GitHub Repository',
           click: async () => {
-            await shell.openExternal('https://github.com/zorthana/labely');
+            await shell.openExternal('https://github.com/Labely-org/labely');
           },
         },
       ],

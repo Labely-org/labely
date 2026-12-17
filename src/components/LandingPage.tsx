@@ -47,7 +47,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLaunchStudio, onOpen
 
           <div className="flex items-center gap-2 shrink-0">
             <a
-              href="https://github.com/zorthana/labely"
+              href="https://github.com/Labely-org/labely"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-zinc-200"
@@ -504,7 +504,7 @@ model.train(data="./dataset/data.yaml", epochs=50, imgsz=640)`}</code>
               Studio
             </button>
             <a
-              href="https://github.com/zorthana/labely"
+              href="https://github.com/Labely-org/labely"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-zinc-200"
